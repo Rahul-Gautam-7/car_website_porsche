@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Porsche 911 — Timeless Icon</title>
+    
+    <!-- Meta tags for premium look and search engine readability -->
+    <meta name="description" content="An interactive 3D scroll-driven experience showcasing the legendary Porsche 911, inspired by award-winning agency aesthetics.">
+    <meta name="keywords" content="Porsche, 911, Carrera, 3D, WebGL, Three.js, GSAP, Interactive, Creative Web Design">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+    
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Global Error Catcher Console for Debugging -->
+    <div id="debug-error-console" style="position: fixed; top: 10px; left: 10px; background: rgba(227, 6, 19, 0.95); color: white; padding: 12px; z-index: 100000; font-family: monospace; font-size: 11px; max-width: 85%; display: none; border-radius: 4px; border: 1px solid rgba(255,255,255,0.3); box-shadow: 0 4px 15px rgba(0,0,0,0.5); line-height: 1.4;">
+        <strong style="display: block; margin-bottom: 5px; font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em;">Console Warning</strong>
+    </div>
+    <script>
+        window.onerror = function(message, source, lineno, colno, error) {
+            const consoleDiv = document.getElementById('debug-error-console');
+            consoleDiv.style.display = 'block';
+            consoleDiv.innerHTML += '<div style="margin-top: 4px; border-top: 1px solid rgba(255,255,255,0.15); padding-top: 4px;">❌ Error: ' + message + ' <br><span style="opacity: 0.7;">at ' + source + ':' + lineno + '</span></div>';
+            return false;
+        };
+        window.addEventListener('unhandledrejection', function(event) {
+            const consoleDiv = document.getElementById('debug-error-console');
+            consoleDiv.style.display = 'block';
+            consoleDiv.innerHTML += '<div style="margin-top: 4px; border-top: 1px solid rgba(255,255,255,0.15); padding-top: 4px;">❌ Promise Rejection: ' + event.reason + '</div>';
+        });
+    </script>
+
+    <!-- SVG Noise Grain Overlay -->
+    <div class="noise-overlay"></div>
+    <svg class="noise-svg">
+        <filter id="noiseFilter">
+            <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3" stitchTiles="stitch" />
+            <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.05 0" />
+        </filter>
+    </svg>
+
+    <!-- Custom Cursor -->
+    <div class="custom-cursor" id="cursor"></div>
+    <div class="custom-cursor-dot" id="cursor-dot"></div>
+
+    <!-- Premium Loader Screen -->
+    <div class="loader-overlay" id="loader">
+        <div class="loader-content">
+            <div class="loader-logo-wrapper">
+                <span class="loader-logo-brand">PORSCHE</span>
+                <span class="loader-logo-model">911</span>
+            </div>
+            <div class="loader-progress-container">
+                <div class="loader-progress-bar">
+                    <div class="loader-progress-fill" id="loader-fill"></div>
+                </div>
+                <div class="loader-progress-number"><span id="loader-percent">0</span>%</div>
+            </div>
+            <div class="loader-status">Assembling components...</div>
+        </div>
+    </div>
+
+    <!-- WebGL Canvas for Three.js -->
+    <canvas id="webgl-canvas"></canvas>
+
+    <!-- Header Navigation -->
+    <header>
+        <div class="logo">
+            <span class="brand">PORSCHE</span>
+            <span class="model">911</span>
+        </div>
+        <nav class="nav-links">
+            <a href="#hero" class="nav-item active" data-cursor-expand>Legacy</a>
+            <a href="#performance" class="nav-item" data-cursor-expand>Performance</a>
+            <a href="#silhouette" class="nav-item" data-cursor-expand>Silhouette</a>
+            <a href="#configurator" class="nav-item" data-cursor-expand>Customize</a>
+            <a href="#garage" class="nav-item" data-cursor-expand>Garage</a>
+        </nav>
+        <div class="header-right">
+            <span class="badge">992 Edition</span>
+        </div>
+    </header>
+
+    <!-- Main Scroll Wrapper -->
+    <div id="smooth-wrapper">
+        <div id="smooth-content">
+
+            <!-- Section 1: Hero -->
+            <section id="hero" class="scroll-section">
+                <div class="hero-text-container">
+                    <h2 class="sub-title reveal-text">THE TIMELESS</h2>
+                    <h1 class="main-title reveal-text">ICON.</h1>
+                    <p class="hero-desc reveal-text">A design that endures. An experience that refines. Discover the engineering soul of the Porsche 911 Carrera 4S.</p>
+                </div>
+                <div class="scroll-indicator">
+                    <span class="scroll-line"></span>
+                    <span class="scroll-text">SCROLL TO DRIVE</span>
+                </div>
+            </section>
+
+            <!-- Section 2: Performance -->
+            <section id="performance" class="scroll-section">
+                <div class="section-container left-align">
+                    <div class="section-badge reveal-text">POWER & DYNAMICS</div>
+                    <h2 class="section-title reveal-text">FLAT-SIX<br>HEARTBEAT.</h2>
+                    <p class="section-desc reveal-text">
+                        Positioned low in the rear, the 3.0-litre twin-turbo flat-six engine delivers 450 horsepower. Connected to a lightning-fast 8-speed PDK transmission, it transfers power with surgical precision.
+                    </p>
+                    
+                    <div class="specs-grid">
+                        <div class="spec-card reveal-text">
+                            <span class="spec-val">2.7s</span>
+                            <span class="spec-lbl">0 - 60 mph</span>
+                        </div>
+                        <div class="spec-card reveal-text">
+                            <span class="spec-val">450 HP</span>
+                            <span class="spec-lbl">Max Output</span>
+                        </div>
+                        <div class="spec-card reveal-text">
+                            <span class="spec-val">191 mph</span>
+                            <span class="spec-lbl">Top Speed</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 3: Silhouette -->
+            <section id="silhouette" class="scroll-section">
+                <div class="section-container right-align">
+                    <div class="section-badge reveal-text">DESIGN PHILOSOPHY</div>
+                    <h2 class="section-title reveal-text">THE FAMOUS<br>FLYLINE.</h2>
+                    <p class="section-desc reveal-text">
+                        A continuous, gently sloping roofline that has defined sports car history since 1963. Wider athletic rear arches, larger wheels at the back, and a flush seamless light strip make its posture unmistakable.
+                    </p>
+                </div>
+            </section>
+
+            <!-- Section 4: Configurator -->
+            <section id="configurator" class="scroll-section">
+                <div class="configurator-wrapper">
+                    <div class="config-text">
+                        <div class="section-badge">INTERACTIVE STUDIO</div>
+                        <h2 class="config-title">SHAPE YOUR SOUL</h2>
+                        <p class="config-desc">Change the exterior finish of the 3D Carrera model in real-time. Pick a signature paint coat below.</p>
+                    </div>
+
+                    <!-- Color Picker Interface (Simple Matte/Solid Finishes) -->
+                    <div class="color-picker-container">
+                        <div class="color-option active" data-color="#b80c09" data-name="Guards Red" data-cursor-expand>
+                            <span class="color-swatch" style="background-color: #b80c09;"></span>
+                        </div>
+                        <div class="color-option" data-color="#eedc3b" data-name="Racing Yellow" data-cursor-expand>
+                            <span class="color-swatch" style="background-color: #eedc3b;"></span>
+                        </div>
+                        <div class="color-option" data-color="#cfd1d2" data-name="Crayon Gray" data-cursor-expand>
+                            <span class="color-swatch" style="background-color: #cfd1d2;"></span>
+                        </div>
+                        <div class="color-option" data-color="#0d3c26" data-name="Irish Green" data-cursor-expand>
+                            <span class="color-swatch" style="background-color: #0d3c26;"></span>
+                        </div>
+                        <div class="color-option" data-color="#3f7899" data-name="Gulf Blue" data-cursor-expand>
+                            <span class="color-swatch" style="background-color: #3f7899;"></span>
+                        </div>
+                        <div class="color-option" data-color="#d6336c" data-name="Rubystone Red" data-cursor-expand>
+                            <span class="color-swatch" style="background-color: #d6336c;"></span>
+                        </div>
+                        <div class="color-option" data-color="#121212" data-name="Solid Black" data-cursor-expand>
+                            <span class="color-swatch" style="background-color: #121212;"></span>
+                        </div>
+                        <div class="color-option" data-color="#f8f9fa" data-name="Carrara White" data-cursor-expand>
+                            <span class="color-swatch" style="background-color: #f8f9fa;"></span>
+                        </div>
+                    </div>
+                    <div class="active-color-name" id="color-name">Guards Red</div>
+                </div>
+            </section>
+
+            <!-- Section 5: Garage -->
+            <section id="garage" class="scroll-section">
+                <div class="section-container left-align">
+                    <div class="section-badge reveal-text">THE MECHANICAL GARAGE</div>
+                    <h2 class="section-title reveal-text">AUTONOMOUS<br>TELEMETRY.</h2>
+                    <p class="section-desc reveal-text">
+                        Control the physical elements of the vehicle. Toggle headlights, trigger a holographic chassis wireframe scan, swing open the window, or visualize the suspension.
+                    </p>
+                    
+                    <div class="control-panel">
+                        <button class="control-btn" id="btn-lights" data-cursor-expand>
+                            <span class="btn-icon">💡</span>
+                            <span class="btn-text">Toggle Lights</span>
+                        </button>
+                        <button class="control-btn" id="btn-scan" data-cursor-expand>
+                            <span class="btn-icon">⚡</span>
+                            <span class="btn-text">Chassis Scan</span>
+                        </button>
+                        <button class="control-btn" id="btn-window" data-cursor-expand>
+                            <span class="btn-icon">🪟</span>
+                            <span class="btn-text">Remove Window</span>
+                        </button>
+                        <button class="control-btn" id="btn-bonnet" data-cursor-expand>
+                            <span class="btn-icon">🚗</span>
+                            <span class="btn-text">Visualize Suspension</span>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 6: Outro -->
+            <section id="outro" class="scroll-section">
+                <div class="section-container center-align">
+                    <div class="section-badge reveal-text">THE JOURNEY ENDS</div>
+                    <h2 class="section-title reveal-text" style="font-size: 5.5rem;">DRIVE.<br>DEFINED.</h2>
+                </div>
+
+                <!-- Sign Board overlay at the end of outro -->
+                <div class="destination-sign" id="destination-sign">
+                    <div class="sign-board">
+                        <h3 class="sign-title">DESTINATION REACHED</h3>
+                        <p class="sign-desc">THANK YOU FOR VISITING</p>
+                        <div class="sign-accent"></div>
+                    </div>
+                </div>
+
+                <footer>
+                    <div class="footer-left">
+                        <span class="copyright">© 2026 PORSCHE WEB EXPERIENCE</span>
+                    </div>
+                    <div class="footer-right">
+                        <a href="#" class="footer-link" data-cursor-expand>Back to top</a>
+                    </div>
+                </footer>
+            </section>
+
+        </div>
+    </div>
+
+    <!-- CDN Libraries (Three.js, GLTFLoader, DracoLoader, RoomEnvironment, OrbitControls, GSAP, ScrollTrigger, Lenis) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/DRACOLoader.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/environments/RoomEnvironment.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.36/dist/lenis.min.js"></script>
+
+    <!-- Main Logic Script -->
+    <script src="index.js"></script>
+
+</body>
+</html>
